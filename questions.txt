@@ -1,0 +1,10 @@
+1. GitHub API returns only the most recent 30 events by default.
+   Should we handle pagination to fetch more than 30 events for deeper analysis,
+   or is the most recent page of events sufficient for this feature?
+
+2. Some event types overlap in meaning (e.g., PushEvent vs CommitCommentEvent).
+   Should we normalize these into higher-level categories like "commits" or "comments",
+   or display raw event types as GitHub defines them?
+
+3. How recent is “recent activity”? 
+   Should we use the last 30 days, last 90 days, or just rely on what the API provides?

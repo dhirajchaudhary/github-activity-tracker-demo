@@ -1,0 +1,17 @@
+1. Used Ruby’s built-in Net::HTTP instead of external gems (like HTTParty or Faraday) 
+   to avoid adding dependencies and keep the solution simple.
+   
+2. Grouped by raw event type names returned from GitHub API 
+   (e.g., PushEvent, PullRequestEvent, IssuesEvent) 
+   instead of trying to normalize them, since GitHub may expand event types in future.
+   
+   
+3. If API call fails (non-200), the program raises an error with status code + message.
+   Didn’t add retry logic to keep MVP scope small.
+   
+   
+4. Only first page (30 events) of API results are considered “recent”.
+
+
+5. Chose a simple console printout for readability. 
+   In production, this might be better as structured JSON or persisted in a database.
